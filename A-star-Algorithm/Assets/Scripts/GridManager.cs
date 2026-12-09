@@ -14,7 +14,7 @@ public class GridManager : MonoBehaviour
 
     private Node[,] grid;
 
-    private void Start()
+    private void Awake()
     {
         CreateGrid();
     }
@@ -27,19 +27,33 @@ public class GridManager : MonoBehaviour
         {
             for (int y = 0; y < gridHeight; y++)
             {
-                // Calculate node position
+                //Calculate node position
                 Vector3 worldPosition = new Vector3(x * nodeSize, y * nodeSize, 0);
 
-                // Create node
+                //Create node
                 GameObject nodeObject = Instantiate(nodePrefab, worldPosition, Quaternion.identity, transform);
 
-                // Get Node component
+                //Get Node component
                 Node node = nodeObject.GetComponent<Node>();
 
-                // Store node in grid
+                //assign the position to the Node
+                node.gridX = x;
+                node.gridY = y;
+
+                //Store node in grid
                 grid[x, y] = node;
             }
         }
+    }
+
+    public Node GetNode(int x, int y)
+    {
+        if (x < 0 || x >= gridWidth || y < 0 || y >= gridHeight)
+        {
+            return null;
+        }
+
+        return grid[x, y];
     }
 
 
@@ -71,5 +85,4 @@ public class GridManager : MonoBehaviour
 
         return neighbours;
     }
-
 }
