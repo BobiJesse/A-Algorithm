@@ -90,4 +90,54 @@ public class GridManager : MonoBehaviour
 
         return neighbours;
     }
+
+    public void ResetGrid()
+    {
+        for (int x = 0; x < gridWidth; x++)
+        {
+            for (int y = 0; y < gridHeight; y++)
+            {
+                Node node = grid[x, y];
+
+                //Reset Walkability
+                node.SetWalkable(true);
+
+                //Reset Pathfinding costs
+                node.gCost = 00;
+                node.hCost = 00;
+                node.parent = null;
+
+                node.UpdateCosts();
+
+                node.SetColor(node.normalColor);
+            }
+        }
+    }
+
+    public void ClearPathFinding()
+    {
+        for (int x = 0; x < gridWidth; x++)
+        {
+            for (int y = 0; y < gridHeight; y++)
+            {
+                Node node = grid[x, y];
+
+                //Reset Pathfinding costs
+                node.gCost = 00;
+                node.hCost = 00;
+                node.parent = null;
+
+                node.UpdateCosts();
+
+                if (node.isWalkable)
+                {
+                    node.SetColor(node.normalColor);
+                }
+                else
+                {
+                    node.SetColor(node.obstacleColor);
+                }
+            }
+        }
+    }
 }

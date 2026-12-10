@@ -24,6 +24,8 @@ public class Node : MonoBehaviour
     public Color closedColor = Color.red;
     public Color pathColor = Color.green;
     public Color obstacleColor = Color.black;
+    public Color startColor = Color.yellow;
+    public Color targetColor = Color.magenta;
 
     [Header("Text objects")]
     public TextMeshPro gCostText;
@@ -37,9 +39,9 @@ public class Node : MonoBehaviour
 
     public void UpdateCosts()
     {
-        gCostText.text = gCost.ToString();
-        hCostText.text = hCost.ToString();
-        fCostText.text = fCost.ToString();
+        gCostText.text = gCost.ToString("D2");
+        hCostText.text = hCost.ToString("D2");
+        fCostText.text = fCost.ToString("D2");
     }
 
     public void SetWalkable(bool _walkable)

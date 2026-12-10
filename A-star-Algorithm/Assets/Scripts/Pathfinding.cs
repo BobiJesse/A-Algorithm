@@ -17,16 +17,39 @@ public class Pathfinding : MonoBehaviour
     private HashSet<Node> closedList;
     private bool isSearching;
 
+    private Coroutine pathfindingCoroutine;
+
 
     private void Update()
     {
         if (Keyboard.current.spaceKey.wasPressedThisFrame && !isSearching)
         {
+            gridManager.ClearPathFinding();
+
             Node startNode = gridManager.GetNode(startPosition.x, startPosition.y);
 
             Node targetNode = gridManager.GetNode(targetPosition.x, targetPosition.y);
 
-            StartCoroutine(FindPath(startNode, targetNode));
+            pathfindingCoroutine = StartCoroutine(FindPath(startNode, targetNode));
+        }
+
+        if (Keyboard.current.rKey.wasPressedThisFrame && !isSearching)
+        {
+            gridManager.ResetGrid();
+            UpdateMarkerColors();
+        }
+
+        if (Keyboard.current.tKey.wasPressedThisFrame && !isSearching)
+        {
+            gridManager.ClearPathFinding();
+            UpdateMarkerColors();
+        }
+
+        if (Keyboard.current.qKey.wasPressedThisFrame && isSearching)
+        {
+            StopCoroutine(pathfindingCoroutine);
+            isSearching = false;
+            gridManager.ClearPathFinding();
         }
     }
 
@@ -143,5 +166,72 @@ public class Pathfinding : MonoBehaviour
         path.Reverse();
 
         return path;
+    }
+
+    private void Start()
+    {
+        UpdateMarkerColors();
+    }
+
+    public void SetStartPosition(Node node)
+    {
+        // Don't allow obstacles or overlapping positions
+        if (!node.isWalkable ||
+            (node.gridX == targetPosition.x && node.gridY == targetPosition.y))
+        {
+            return;
+        }
+
+        // Restore previous start node color
+        Node oldStart = gridManager.GetNode(startPosition.x, startPosition.y);
+
+        if (oldStart != null)
+        {
+            oldStart.SetColor(oldStart.normalColor);
+        }
+
+        // Assign new start position
+        startPosition = new Vector2Int(node.gridX, node.gridY);
+
+        node.SetColor(node.startColor);
+    }
+
+    public void SetTargetPosition(Node node)
+    {
+        // Don't allow obstacles or overlapping positions
+        if (!node.isWalkable ||
+            (node.gridX == startPosition.x && node.gridY == startPosition.y))
+        {
+            return;
+        }
+
+        // Restore previous target node color
+        Node oldTarget = gridManager.GetNode(targetPosition.x, targetPosition.y);
+
+        if (oldTarget != null)
+        {
+            oldTarget.SetColor(oldTarget.normalColor);
+        }
+
+        // Assign new target position
+        targetPosition = new Vector2Int(node.gridX, node.gridY);
+
+        node.SetColor(node.targetColor);
+    }
+
+    private void UpdateMarkerColors()
+    {
+        Node startNode = gridManager.GetNode(startPosition.x, startPosition.y);
+        Node targetNode = gridManager.GetNode(targetPosition.x, targetPosition.y);
+
+        if (startNode != null && startNode.isWalkable)
+        {
+            startNode.SetColor(startNode.startColor);
+        }
+
+        if (targetNode != null && targetNode.isWalkable)
+        {
+            targetNode.SetColor(targetNode.targetColor);
+        }
     }
 }

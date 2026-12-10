@@ -371,8 +371,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pathfinding
   gridManager: {fileID: 1931411618}
   startPosition: {x: 0, y: 0}
-  targetPosition: {x: 15, y: 15}
-  pathfindingSpeed: 0.1
+  targetPosition: {x: 22, y: 19}
+  pathfindingSpeed: 0.05
 --- !u!4 &890200303
 Transform:
   m_ObjectHideFlags: 0
