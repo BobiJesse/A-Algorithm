@@ -22,41 +22,42 @@ public class Pathfinding : MonoBehaviour
 
     private void Update()
     {
+        //Start the pathfinding with space
         if (Keyboard.current.spaceKey.wasPressedThisFrame && !isSearching)
         {
             gridManager.ClearPathFinding();
-
             Node startNode = gridManager.GetNode(startPosition.x, startPosition.y);
-
             Node targetNode = gridManager.GetNode(targetPosition.x, targetPosition.y);
-
             pathfindingCoroutine = StartCoroutine(FindPath(startNode, targetNode));
         }
 
+        //Reset the whole grid with R
         if (Keyboard.current.rKey.wasPressedThisFrame && !isSearching)
         {
             gridManager.ResetGrid();
             UpdateMarkerColors();
         }
 
+        //Clear the pathfinding from the grid using T
         if (Keyboard.current.tKey.wasPressedThisFrame && !isSearching)
         {
             gridManager.ClearPathFinding();
             UpdateMarkerColors();
         }
 
+        //Stop the pathfinding and clear it with Q
         if (Keyboard.current.qKey.wasPressedThisFrame && isSearching)
         {
             StopCoroutine(pathfindingCoroutine);
             isSearching = false;
             gridManager.ClearPathFinding();
+            UpdateMarkerColors();
         }
     }
 
     public IEnumerator FindPath(Node startNode, Node targetNode)
     {
         isSearching = true;
-
         openList = new List<Node>();
         closedList = new HashSet<Node>();
 
@@ -77,7 +78,7 @@ public class Pathfinding : MonoBehaviour
             //Wait a while to have a visual pathfinding
             yield return new WaitForSeconds(pathfindingSpeed);
 
-            // Find node with lowest F Cost
+            //Find node with lowest F Cost
             Node currentNode = openList[0];
 
             foreach (Node node in openList)
@@ -88,12 +89,12 @@ public class Pathfinding : MonoBehaviour
                 }
             }
 
-            // Move current node to Closed List and change its color
+            //Move current node to Closed List and change its color
             openList.Remove(currentNode);
             closedList.Add(currentNode);
             currentNode.SetColor(currentNode.closedColor);
 
-            // Check if destination was reached
+            //Check if destination was reached
             if (currentNode == targetNode)
             {
                 List<Node> path = RetracePath(startNode, targetNode);
@@ -102,7 +103,7 @@ public class Pathfinding : MonoBehaviour
                 yield break;
             }
 
-            // Check neighbouring nodes
+            //Check neighbouring nodes
             foreach (Node neighbor in gridManager.GetNeighbours(currentNode))
             {
                 // Skip blocked or already evaluated nodes
@@ -111,10 +112,10 @@ public class Pathfinding : MonoBehaviour
                     continue;
                 }
 
-                // Calculate new G Cost
+                //Calculate new G Cost
                 int newMovementCost = currentNode.gCost + GetDistance(currentNode, neighbor);
 
-                // Check if this is a better route
+                //Check if this is a better route
                 if (newMovementCost < neighbor.gCost || !openList.Contains(neighbor))
                 {
                     neighbor.gCost = newMovementCost;
@@ -175,14 +176,13 @@ public class Pathfinding : MonoBehaviour
 
     public void SetStartPosition(Node node)
     {
-        // Don't allow obstacles or overlapping positions
-        if (!node.isWalkable ||
-            (node.gridX == targetPosition.x && node.gridY == targetPosition.y))
+        //Don't allow obstacles or overlapping positions
+        if (!node.isWalkable || (node.gridX == targetPosition.x && node.gridY == targetPosition.y))
         {
             return;
         }
 
-        // Restore previous start node color
+        //Restore previous start node color
         Node oldStart = gridManager.GetNode(startPosition.x, startPosition.y);
 
         if (oldStart != null)
@@ -199,8 +199,7 @@ public class Pathfinding : MonoBehaviour
     public void SetTargetPosition(Node node)
     {
         // Don't allow obstacles or overlapping positions
-        if (!node.isWalkable ||
-            (node.gridX == startPosition.x && node.gridY == startPosition.y))
+        if (!node.isWalkable || (node.gridX == startPosition.x && node.gridY == startPosition.y))
         {
             return;
         }
