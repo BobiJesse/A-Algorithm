@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
+using UnityEngine.InputSystem;
 
 public class Pathfinding : MonoBehaviour
 {
@@ -14,18 +15,25 @@ public class Pathfinding : MonoBehaviour
 
     private List<Node> openList;
     private HashSet<Node> closedList;
+    private bool isSearching;
 
-    private void Start()
+
+    private void Update()
     {
-        Node startNode = gridManager.GetNode(startPosition.x, startPosition.y);
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && !isSearching)
+        {
+            Node startNode = gridManager.GetNode(startPosition.x, startPosition.y);
 
-        Node targetNode = gridManager.GetNode(targetPosition.x, targetPosition.y);
+            Node targetNode = gridManager.GetNode(targetPosition.x, targetPosition.y);
 
-        StartCoroutine(FindPath(startNode, targetNode));
+            StartCoroutine(FindPath(startNode, targetNode));
+        }
     }
 
     public IEnumerator FindPath(Node startNode, Node targetNode)
     {
+        isSearching = true;
+
         openList = new List<Node>();
         closedList = new HashSet<Node>();
 
@@ -67,6 +75,7 @@ public class Pathfinding : MonoBehaviour
             {
                 List<Node> path = RetracePath(startNode, targetNode);
 
+                isSearching = false;
                 yield break;
             }
 
@@ -101,6 +110,7 @@ public class Pathfinding : MonoBehaviour
             }
         }
 
+        isSearching = false;
         Debug.Log("No path found!");
     }
 
@@ -109,7 +119,10 @@ public class Pathfinding : MonoBehaviour
         int distanceX = Mathf.Abs(nodeA.gridX - nodeB.gridX);
         int distanceY = Mathf.Abs(nodeA.gridY - nodeB.gridY);
 
-        return (distanceX + distanceY) * 10;
+        int diagonal = Mathf.Min(distanceX, distanceY);
+        int straight = Mathf.Max(distanceX, distanceY) - diagonal;
+
+        return diagonal * 14 + straight * 10;
     }
 
     private List<Node> RetracePath(Node startNode, Node targetNode)
