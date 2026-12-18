@@ -140,4 +140,26 @@ public class GridManager : MonoBehaviour
             }
         }
     }
+
+    public void RandomizeGrid()
+    {
+        for (int x = 0; x < gridWidth; x++)
+        {
+            for (int y = 0; y < gridHeight; y++)
+            {
+                Node node = grid[x, y];
+
+                int rand = Random.Range(0, 3);
+
+                if (rand == 0)
+                {
+                    if (!node.startEndNode)
+                    {
+                        node.SetColor(node.obstacleColor);
+                        node.SetWalkable(false);
+                    }
+                }
+            }
+        }
+    }
 }

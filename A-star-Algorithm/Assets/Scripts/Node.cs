@@ -5,6 +5,7 @@ public class Node : MonoBehaviour
 {
     [Header("Node Settings")]
     public bool isWalkable = true;
+    public bool startEndNode = false;
 
     public int gridX;
     public int gridY;
@@ -56,5 +57,15 @@ public class Node : MonoBehaviour
         {
             SetColor(normalColor);
         }
+    }
+
+    public void SetNodeStartEnd()
+    {
+        startEndNode = true;
+    }
+
+    public void DeleteStartEndNode()
+    {
+        startEndNode = false;
     }
 }

@@ -38,6 +38,13 @@ public class Pathfinding : MonoBehaviour
             UpdateMarkerColors();
         }
 
+        if (Keyboard.current.eKey.wasPressedThisFrame && !isSearching)
+        {
+            gridManager.ResetGrid();
+            gridManager.RandomizeGrid();
+            UpdateMarkerColors();
+        }
+
         //Clear the pathfinding from the grid using T
         if (Keyboard.current.tKey.wasPressedThisFrame && !isSearching)
         {
@@ -188,12 +195,14 @@ public class Pathfinding : MonoBehaviour
         if (oldStart != null)
         {
             oldStart.SetColor(oldStart.normalColor);
+            oldStart.DeleteStartEndNode();
         }
 
         // Assign new start position
         startPosition = new Vector2Int(node.gridX, node.gridY);
 
         node.SetColor(node.startColor);
+        node.SetNodeStartEnd();
     }
 
     public void SetTargetPosition(Node node)
@@ -210,12 +219,14 @@ public class Pathfinding : MonoBehaviour
         if (oldTarget != null)
         {
             oldTarget.SetColor(oldTarget.normalColor);
+            oldTarget.DeleteStartEndNode();
         }
 
         // Assign new target position
         targetPosition = new Vector2Int(node.gridX, node.gridY);
 
         node.SetColor(node.targetColor);
+        node.SetNodeStartEnd();
     }
 
     private void UpdateMarkerColors()
