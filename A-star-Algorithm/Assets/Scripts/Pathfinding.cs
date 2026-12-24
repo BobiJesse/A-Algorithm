@@ -38,6 +38,7 @@ public class Pathfinding : MonoBehaviour
             UpdateMarkerColors();
         }
 
+        //Randomize the grid with E
         if (Keyboard.current.eKey.wasPressedThisFrame && !isSearching)
         {
             gridManager.ResetGrid();
@@ -68,7 +69,6 @@ public class Pathfinding : MonoBehaviour
         openList = new List<Node>();
         closedList = new HashSet<Node>();
 
-        //Setting up starting node
         startNode.gCost = 0;
         startNode.hCost = GetDistance(startNode, targetNode);
 
